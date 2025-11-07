@@ -1,5 +1,6 @@
 package com.jakkarin.temp.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,8 +14,16 @@ public class UserModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String name;
+
+    @Column(nullable = false,unique = true)
     private String email;
+
+    @Column(nullable = false)
+    private String password;
+
 
     public UserModel(){ 
     }
@@ -22,6 +31,12 @@ public class UserModel {
     public UserModel(String name,String email){
         this.name = name;
         this.email = email;
+    }
+
+    public UserModel(String name,String email,String password){
+        this.name = name;
+        this.email = email;
+        this.password = password;
     }
 
     public Long getId(){
@@ -46,6 +61,14 @@ public class UserModel {
 
     public void setEmail(String email){
         this.email = email;
+    }
+
+    public String getPassword(){
+        return password;
+    }
+
+    public void setPassword(String email){
+        this.password = password;
     }
 
     
